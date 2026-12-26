@@ -1,0 +1,11 @@
+.venv/
+venv/
+.env
+token.txt
+downloads/
+*.part
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
