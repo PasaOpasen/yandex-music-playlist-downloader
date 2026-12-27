@@ -45,11 +45,14 @@ python main.py --login
 python main.py https://music.yandex.ru/playlists/lk.12345678-1234-1234-1234-123456789abc
 python main.py 'https://music.yandex.ru/users/yamusic-bestsongs/playlists/42650' --quality flac
 python main.py URL1 URL2 -o music -q high --delay 8
+python main.py URL --extra-sources ~/Music/old --extra-sources ~/Music/archive
 ```
 
 Подходят ссылки `/playlists/<uuid>`, `/playlists/lk.<uuid>`, `/playlists/ps.<uuid>`, `/users/<логин>/playlists/<номер>` и iframe-ссылки. Несколько плейлистов можно указать через пробел.
 
 Файлы пишутся в `downloads/<название плейлиста>/`. Уже скачанные треки пропускаются.
+
+`--extra-sources` рекурсивно ищет непустые аудиофайлы в указанных папках. Если песня уже есть локально, скрипт копирует её в папку плейлиста и не скачивает. Если такой файл уже лежит в папке назначения, копирование не выполняется.
 
 ## Параметры
 
@@ -62,6 +65,7 @@ python main.py URL1 URL2 -o music -q high --delay 8
 | `--page-size` | `100` | Треков метаданных за один запрос |
 | `--numerate-songs` | — | Добавлять номер трека в имя файла |
 | `--no-skip-existing` | — | Качать заново, даже если файл уже есть |
+| `--extra-sources` | — | Папка с уже имеющимися песнями; флаг можно указать несколько раз |
 | `--token` | — | Токен, если не задан через env/файл |
 | `--login` | — | Получить токен через вход по коду и сохранить в `token.txt` |
 | `--proxy` | — | Прокси, если Яндекс отвечает 451 с текущего IP |
